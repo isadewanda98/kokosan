@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Metode Pembayaran - Kost Anggrek</title>
+  <meta name="description" content="Metode pembayaran resmi untuk sewa kamar dan tagihan Kost Anggrek. Tersedia via QRIS, Transfer Bank, E-Wallet, dan Retail." />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Tema Eksklusif Nature / Minimalis Kos */
+      --primary: #2b3d3b;    
+      --primary-hover: #1d2a29;
+      --accent: #9e5033;     
+      --bg: #fdfcfb;         
+      --surface: #ffffff;    
+      --border: #e5ded6;     
+      --text-main: #1d2a29;       
+      --text-muted: #7a7e7c;      
+      --soft-bg: #faf9f7;
+      --success-bg: #e1ede7;
+      --success-text: #2e604a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* --- Main Container --- */
+    .card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+      box-shadow: 0 15px 40px rgba(43, 61, 59, 0.05);
+      text-align: center;
+    }
+
+    .logo-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-main {
+      max-height: 80px; /* Diperbesar sedikit agar logo kost terlihat jelas */
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .intro {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    
+    .intro strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* --- Sections --- */
+    .section {
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--soft-bg);
+      padding-bottom: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* --- Payment Items Grid --- */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .payment-item {
+      padding: 24px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(43, 61, 59, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .payment-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 25px rgba(158, 80, 51, 0.08);
+    }
+
+    .payment-logo {
+      display: block;
+      height: 28px;
+      width: auto;
+      margin: 0 auto 16px;
+      object-fit: contain;
+    }
+
+    .payment-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .payment-number {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      word-break: break-word;
+      letter-spacing: 1px;
+    }
+
+    .payment-owner {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* --- Buttons --- */
+    .link-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--soft-bg);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      width: 100%;
+    }
+
+    .link-box:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* --- QRIS Box --- */
+    .qris-box {
+      grid-column: 1 / -1; 
+      background: var(--soft-bg);
+      border-color: var(--border);
+      padding: 32px 20px;
+    }
+
+    .qris-logo {
+      height: 32px;
+      margin-bottom: 12px;
+    }
+
+    .qris-name {
+      display: inline-block;
+      margin: 0 auto 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .qris-image {
+      width: 100%;
+      max-width: 220px;
+      display: block;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      background: #fff;
+      padding: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .qris-image:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 25px rgba(43, 61, 59, 0.1);
+    }
+
+    .qris-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .qris-note strong {
+      color: var(--success-text);
+    }
+
+    /* --- Announcement Board --- */
+    .announcement-board {
+      margin-top: 32px;
+      padding: 24px;
+      border-radius: 16px;
+      background: #fdfaf7;
+      border: 1px dashed #ebdcd5;
+      text-align: left;
+    }
+
+    .announcement-header {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .announcement-header h3 {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .announcement-content {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .retail-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* --- Toast Popup --- */
+    .popup {
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--success-border, #c8dcd2);
+      box-shadow: 0 10px 25px rgba(46, 96, 74, 0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .popup.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- Modal QRIS --- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 42, 41, 0.7);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 9998;
+      padding: 20px;
+    }
+
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      position: relative;
+      transform: scale(0.95);
+      transition: all 0.3s ease;
+    }
+
+    .modal.show .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      background: var(--soft-bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--danger-bg, #fdf3ef);
+      color: var(--danger, #d32f2f);
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .modal img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 16px;
+      background: #fff;
+      padding: 12px;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto 16px;
+    }
+
+    .modal-note {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+    .modal-note strong {
+      color: var(--primary);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 650px) {
+      body {
+        padding: 20px 16px;
+      }
+      .card {
+        padding: 32px 20px;
+      }
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-title {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="popup" id="popup"></div>
+
+  <div class="modal" id="qrisModal">
+    <div class="modal-content">
+      <div class="modal-close" id="closeModal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </div>
+      <div class="modal-title">QRIS Pembayaran</div>
+      <img
+        src="https://saderawisuda.my.id/p/img/qris.webp"
+        alt="QRIS Kost Anggrek"
+      />
+      <p class="modal-note">
+        <strong>a.n KONTER DARING</strong><br>
+        Bebas biaya admin transfer.<br>
+        Silakan scan menggunakan aplikasi E-Wallet atau M-Banking Anda.
+      </p>
+    </div>
+  </div>
+
+  <main class="card">
+    <div class="logo-group">
+      <img
+        src="http://kostanggrekambarawa.my.id/p/img/logokos.png"
+        alt="Logo Kost Anggrek"
+        class="logo-main"
+      />
+    </div>
+
+    <h1 class="page-title">Metode Pembayaran</h1>
+    <p class="intro">
+      Selesaikan administrasi sewa kamar dan tagihan <strong>Kost Anggrek</strong> melalui metode pembayaran di bawah ini.
+    </p>
+
+    <section class="section">
+      <h2 class="section-title">Transfer Mudah & Cepat</h2>
+      <div class="payment-grid">
+        <div class="payment-item qris-box">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/e/e1/QRIS_logo.svg"
+            alt="Logo QRIS"
+            class="qris-logo"
+          />
+
+          <div class="qris-name">a.n KONTER DARING</div>
+
+          <img
+            src="https://saderawisuda.my.id/p/img/qris.webp"
+            alt="QRIS Kost Anggrek"
+            class="qris-image"
+            id="qrisTrigger"
+          />
+
+          <p class="qris-note">
+            <strong>Bebas biaya layanan/admin.</strong><br>
+            Klik kode QR untuk memperbesar gambar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Transfer Bank & Dompet Digital</h2>
+
+      <div class="payment-grid">
+        <div class="payment-item">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg"
+            alt="Logo BCA"
+            class="payment-logo"
+          />
+          <div class="payment-name">BCA</div>
+          <div class="payment-number">0131697618</div>
+          <div class="payment-owner">a.n Isa Dewanda G.P</div>
+          <button class="link-box copy-btn" data-copy="0131697618" data-label="Rekening BCA">
+            Salin Nomor Rekening
+          </button>
+        </div>
+
+        <div class="payment-item">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/a/ac/SeaBank.svg"
+            alt="Logo SeaBank"
+            class="payment-logo"
+          />
+          <div class="payment-name">SeaBank</div>
+          <div class="payment-number">901506769692</div>
+          <div class="payment-owner">a.n Isa Dewanda G.P</div>
+          <button class="link-box copy-btn" data-copy="901506769692" data-label="Rekening SeaBank">
+            Salin Nomor Rekening
+          </button>
+        </div>
+
+        <div class="payment-item">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Logo-jago.svg"
+            alt="Logo Bank Jago"
+            class="payment-logo"
+          />
+          <div class="payment-name">Bank Jago</div>
+          <div class="payment-number">103743175973</div>
+          <div class="payment-owner">a.n Isa Dewanda G.P</div>
+          <button class="link-box copy-btn" data-copy="103743175973" data-label="Rekening Bank Jago">
+            Salin Nomor Rekening
+          </button>
+        </div>
+
+        <div class="payment-item">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg"
+            alt="Logo DANA"
+            class="payment-logo"
+          />
+          <div class="payment-name">DANA</div>
+          <div class="payment-number">083838643003</div>
+          <div class="payment-owner">a.n Isa Dewanda G.P</div>
+          <button class="link-box copy-btn" data-copy="083838643003" data-label="Nomor DANA">
+            Salin Nomor DANA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="announcement-board">
+      <div class="announcement-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <h3>Pembayaran via Gerai Retail</h3>
+      </div>
+      <div class="announcement-content retail-note">
+        Pembayaran tunai dapat dilakukan melalui kasir <strong>Indomaret</strong>, <strong>Alfamart</strong>, <strong>Alfamidi</strong>, atau <strong>Dan+Dan</strong>.<br><br>
+        Silakan hubungi admin kami terlebih dahulu untuk mendapatkan kode pembayaran khusus. (Terdapat biaya layanan tambahan sebesar <strong>Rp3.500</strong> dari pihak gerai).
+      </div>
+    </div>
+
+    <div class="footer">
+      Hak Cipta &copy; 2026 Manajemen Kost Anggrek
+    </div>
+  </main>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const qrisModal = document.getElementById('qrisModal');
+    const closeModalBtn = document.getElementById('closeModal');
+    const qrisTrigger = document.getElementById('qrisTrigger');
+
+    // Fungsi Pop-Up (Toast) Minimalis
+    function showPopup(message) {
+      popup.textContent = message;
+      popup.classList.add('show');
+
+      clearTimeout(window.popupTimeout);
+      window.popupTimeout = setTimeout(() => {
+        popup.classList.remove('show');
+      }, 2500); 
+    }
+
+    // Fitur Salin Teks
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async function () {
+        const text = this.getAttribute('data-copy');
+        const label = this.getAttribute('data-label');
+
+        try {
+          await navigator.clipboard.writeText(text);
+          showPopup('✔️ ' + label + ' berhasil disalin');
+        } catch (error) {
+          showPopup('❌ Gagal menyalin, silakan salin manual');
+        }
+      });
+    });
+
+    // Fitur Modal QRIS
+    qrisTrigger.addEventListener('click', function () {
+      qrisModal.classList.add('show');
+    });
+
+    qrisModal.addEventListener('click', function (e) {
+      if (e.target === qrisModal) {
+        qrisModal.classList.remove('show');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        qrisModal.classList.remove('show');
+      }
+    });
+
+    closeModalBtn.addEventListener('click', function () {
+      qrisModal.classList.remove('show');
+    });
+  </script>
+</body>
+</html>

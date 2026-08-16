@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Peraturan Sewa - Kost Anggrek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111827;
+            --accent: #ea580c; 
+            --accent-hover: #c2410c;
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --border: #e5e7eb;
+            --text-main: #374151;
+            --text-muted: #6b7280;
+            --danger-bg: #fef2f2;
+            --danger-border: #fca5a5;
+            --danger-text: #b91c1c;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #15803d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrapper {
+            max-width: 900px; 
+            margin: auto;
+        }
+
+        /* Header */
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .form-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* Peraturan Container */
+        .peraturan-container {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .peraturan-header {
+            background: #fdfdfd;
+            border-bottom: 1px solid var(--border);
+            padding: 24px 32px;
+            text-align: center;
+        }
+
+        .peraturan-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .peraturan-content {
+            padding: 10px 32px 24px 32px;
+        }
+
+        .peraturan-section {
+            border-bottom: 1px solid var(--border);
+            padding: 24px 0;
+        }
+
+        .peraturan-section:first-child {
+            padding-top: 16px;
+        }
+
+        .peraturan-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .peraturan-section h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-left: 0;
+            border-left: none;
+        }
+
+        .peraturan-body h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 20px 0 12px 0;
+        }
+
+        .peraturan-body p {
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .peraturan-body p strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .peraturan-body ul, .peraturan-body ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        .peraturan-body li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            padding-left: 8px;
+        }
+
+        /* Callouts */
+        .peraturan-body .highlight, 
+        .peraturan-body .warning {
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-size: 14.5px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .peraturan-body .highlight {
+            background: var(--success-bg);
+            border-left: 4px solid var(--success-border);
+            color: var(--success-text);
+        }
+
+        .peraturan-body .highlight strong {
+            color: #166534;
+        }
+
+        .peraturan-body .warning {
+            background: var(--danger-bg);
+            border-left: 4px solid var(--danger-border);
+            color: var(--danger-text);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 20px 16px; }
+            .peraturan-header { padding: 20px; }
+            .peraturan-content { padding: 10px 20px 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="form-header">
+            <div class="logo">
+                <img src="https://kostanggrekambarawa.my.id/p/img/logoo.jpeg" alt="Kost Anggrek">
+            </div>
+            <h1>Peraturan Sewa Kost Anggrek</h1>
+            <p>Baca dan pahami seluruh ketentuan sebelum menempati</p>
+        </div>
+
+        <div class="peraturan-container">
+            <div class="peraturan-header">
+                <h2>Perjanjian Sewa & Tata Tertib</h2>
+            </div>
+            <div class="peraturan-content">
+                
+                <!-- Bagian 1: Pembayaran DP -->
+                <div class="peraturan-section">
+                    <h3>Perjanjian Pembayaran DP (Uang Tanda Jadi)</h3>
+                    <div class="peraturan-body">
+                        <p>DP (uang tanda jadi) berfungsi untuk mengamankan kamar agar tidak diberikan ke orang lain sebelum kamar ditempati sesuai kesepakatan tanggal.</p>
+                        <p><strong>Masa sewa tidak otomatis dimulai sejak tanggal pembayaran DP.</strong> Masa sewa baru akan dihitung sejak penghuni benar-benar menempati kamar pada tanggal yang telah disepakati, dan telah melakukan pelunasan pembayaran sewa pada tanggal tersebut.</p>
+                        
+                        <div class="warning">
+                            Jika setelah DP dibayarkan tidak ada kepastian masuk dalam waktu 7 hari sejak tanggal yang disepakati, maka:
+                            <ul style="margin-top: 12px; margin-bottom: 0;">
+                                <li>Kamar bisa dialihkan ke calon penghuni lain melalui persetujuan dengan pihak yang sudah membayar DP.</li>
+                                <li>Jika pihak yang membayar DP menyetujui, maka DP dikembalikan secara penuh (selama kamar belum ditempati sama sekali).</li>
+                            </ul>
+                        </div>
+                        
+                        <p><strong>Contoh:</strong> Jika kesepakatan masuk tanggal 10 Juli dan masih sebatas pembayaran DP, namun sampai 17 Juli belum ada kepastian kapan akan ditempati, maka kamar bisa kami berikan ke orang lain tentunya setelah mendapatkan konfirmasi dari pihak pembayar DP awal dan DP bisa dikembalikan.</p>
+                        <p>Jika ingin masa sewa dihitung dari tanggal yang disepakati, maka pembayaran harus dilakukan secara penuh.</p>
+                        <p>Jika kamar sudah ditempati sesuai tanggal yang disepakati, maka DP akan dianggap sebagai bagian dari pembayaran sewa dan <strong>tidak bisa dikembalikan</strong>.</p>
+                        <p>Calon penghuni diharapkan aktif berkomunikasi terkait jadwal penempatan agar tidak terjadi kesalahpahaman.</p>
+                    </div>
+                </div>
+
+                <!-- Bagian 2: Perpanjangan Sewa -->
+                <div class="peraturan-section">
+                    <h3>Perpanjangan Sewa Kamar Kos</h3>
+                    <div class="peraturan-body">
+                        <p>Penghuni yang ingin mengakhiri sewa kos untuk bulan berikutnya wajib memberikan pemberitahuan paling lambat <strong>H-15 (15 hari sebelum masa sewa berakhir)</strong>, atau secepatnya.</p>
+                        <p>Jika hingga H-15 tidak ada konfirmasi dari penghuni untuk mengakhiri sewa, maka secara otomatis <strong>dianggap memperpanjang</strong> masa sewa untuk bulan berikutnya.</p>
+                        <p>Pembayaran sewa wajib dilakukan maksimal di hari terakhir masa sewa sebelumnya.</p>
+                        <p><strong>Contoh:</strong> Jika masa sewa habis tanggal 16 Januari, maka pembayaran untuk bulan berikutnya harus sudah dibayarkan sebelum atau pada tanggal 16 Januari.</p>
+                    </div>
+                </div>
+
+                <!-- Bagian 3: Tata Tertib Lengkap -->
+                <div class="peraturan-section">
+                    <h3>Peraturan & Tata Tertib Kost Anggrek</h3>
+                    <div class="peraturan-body">
+                        <p>Formulir ini berfungsi untuk memastikan penyewa memahami dan menyetujui aturan yang berlaku selama tinggal di kost. Dengan mengisi formulir ini, penyewa menyatakan komitmen untuk mematuhi tata tertib dan menjaga kenyamanan bersama.</p>
+                        
+                        <h4>Persyaratan Sewa:</h4>
+                        <ul>
+                            <li>Wajib memiliki Kartu Tanda Penduduk (KTP) yang masih berlaku dan menyerahkan fotokopi kartu tersebut sebanyak dua lembar kepada pemilik Kost.</li>
+                            <li>Uang sewa wajib dilunasi sebelum menempati Kost.</li>
+                        </ul>
+
+                        <h4>Larangan Keras:</h4>
+                        <ul>
+                            <li>Dilarang membawa binatang peliharaan (kucing, anjing, dsb).</li>
+                            <li>Dilarang tegas membawa tamu laki-laki (pacar) masuk ke dalam kamar Kost.</li>
+                            <li>Dilarang merokok di dalam kamar, diwajibkan di luar kamar.</li>
+                            <li>Dilarang keras mengonsumsi, memakai, atau menggunakan NARKOBA, MINUMAN KERAS, maupun barang-barang berbahaya lainnya.</li>
+                            <li>Dilarang tegas melakukan tindakan asusila.</li>
+                            <li>Dilarang membuang pembalut, tisu, bungkus sampo, atau sampah ke dalam kloset/saluran pembuangan air.</li>
+                            <li>Dilarang menghilangkan kunci. Jika kunci hilang, penghuni bersangkutan wajib mengganti.</li>
+                            <li>Tidak diperkenankan mengganggu sesama penghuni dengan suara berisik (musik/bernyanyi) volume keras.</li>
+                        </ul>
+
+                        <div class="warning">
+                            Jika penghuni kost melanggar peraturan dan menyebabkan ketidaknyamanan bagi penghuni lain maupun pengelola, maka pengelola kost tidak akan segan untuk menegur. Jika pelanggaran terus berlanjut, pengelola berhak untuk mengeluarkan penghuni tersebut dari kost.
+                        </div>
+
+                        <h4>Hak Pemilik Kost:</h4>
+                        <ul>
+                            <li>Melakukan inspeksi rutin terhadap kondisi properti dengan pemberitahuan sebelumnya kepada penyewa.</li>
+                            <li>Meminta ganti rugi apabila penghuni merusak fasilitas secara sengaja, bukan karena faktor keausan barang.</li>
+                            <li>Meminta ganti rugi sesuai harga barang apabila penghuni menghilangkan fasilitas (contoh: kunci kamar).</li>
+                            <li>Menanyakan kepada penghuni apakah akan melanjutkan sewa atau tidak jika periode kontrak sudah mendekati masa habis.</li>
+                            <li>Mengakhiri kontrak sewa apabila penyewa melanggar ketentuan atau tidak melakukan pembayaran setelah diberi peringatan.</li>
+                        </ul>
+
+                        <h4>Hak Penyewa Kost:</h4>
+                        <ul>
+                            <li>Memanfaatkan properti serta fasilitas yang tersedia: Kamar, ruang tamu, dapur, dan kamar mandi.</li>
+                            <li>Fasilitas listrik digunakan untuk peralatan elektronik sehari-hari wajar (HP, laptop, lampu). Penggunaan berdaya besar (contoh: mesin cuci) dikenakan biaya tambahan Rp100.000.</li>
+                            <li>Mengajukan perpanjangan kontrak sewa yang dapat dilanjutkan dengan ketentuan baru yang disepakati bersama.</li>
+                            <li>Mengakhiri kontrak sewa sesuai dengan ketentuan, dengan syarat pemberitahuan maksimal H-15 sebelum masa sewa berakhir.</li>
+                        </ul>
+
+                        <div class="highlight">
+                            <strong>Catatan Penting:</strong> Penghuni wajib mengikuti peraturan terbaru yang dibuat oleh pengelola demi kenyamanan bersama. Peraturan terbaru bersifat pengaturan lingkungan tinggal dan tidak mengubah biaya kontrak (harga sewa) yang telah disepakati.
+                        </div>
+
+                        <h4>Himbauan:</h4>
+                        <ul>
+                            <li>Patuhi peraturan sesepele apa pun.</li>
+                            <li>Jaga dan rawat fasilitas kost. Segera laporkan apabila terdapat fasilitas yang rusak.</li>
+                            <li>Keamanan barang berharga pribadi adalah tanggung jawab masing-masing penghuni.</li>
+                            <li>Jaga ketenangan lingkungan kost, kebersihan dapur bersama, dan kebersihan lingkungan.</li>
+                            <li>Hemat air (menutup keran) dan hemat listrik (mematikan lampu/elektronik yang tidak dipakai).</li>
+                        </ul>
+
+                        <h4>Resolusi Masalah:</h4>
+                        <p><strong>Musyawarah untuk Mufakat:</strong> Apabila terjadi perselisihan, Para Pihak sepakat untuk menyelesaikannya terlebih dahulu melalui musyawarah secara kekeluargaan.</p>
+                        <p><strong>Hal-hal yang Belum Diatur:</strong> Segala hal yang belum tercantum akan diatur dan disepakati di lain waktu melalui Syarat & Ketentuan terbaru.</p>
+
+                        <div class="highlight">
+                            <strong>Informasi Tambahan:</strong><br>
+                            Peraturan dapat berubah sewaktu-waktu sesuai kebutuhan. Setiap perubahan akan diumumkan tertulis di area umum.<br><br>
+                            Formulir pendaftaran dan kontrak ini hanya diisi <strong>satu kali saat awal masuk kost</strong>. Untuk masa perpanjangan, tidak perlu mengisi ulang formulir ini. Harga sewa kamar akan mengikuti harga terbaru saat perpanjangan.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

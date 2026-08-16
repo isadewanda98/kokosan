@@ -1,0 +1,14 @@
+[27-May-2026 00:52:01 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:03 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:03 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:04 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:06 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:07 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:07 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:08 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[27-May-2026 00:52:08 UTC] PHP Parse error:  syntax error, unexpected end of file in /home/biwhffga/public_html/go/index.php on line 913
+[28-May-2026 01:08:19 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000]: General error: 5 database is locked in /home/biwhffga/public_html/go/index.php:2630
+Stack trace:
+#0 /home/biwhffga/public_html/go/index.php(2630): PDOStatement->execute(Array)
+#1 {main}
+  thrown in /home/biwhffga/public_html/go/index.php on line 2630

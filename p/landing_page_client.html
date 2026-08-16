@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Kost Anggrek - Kost Eksklusif Putri Ambarawa</title>
+    <meta name="description" content="Kost eksklusif khusus putri di Ambarawa. Fasilitas lengkap, lokasi strategis dekat RSUD Ambarawa, dan nyaman untuk mahasiswa & karyawan.">
+    <meta name="robots" content="index, follow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+
+        /* Logo & Header */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            padding: 12px;
+            margin: 0 auto 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a2423;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #6e7473;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Badge Khusus Putri */
+        .badge-putri {
+            display: inline-block;
+            background: #e8f0ee;
+            color: #b35f42;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        /* Harga Card - 1 Kolom */
+        .harga-container {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .harga-item {
+            background: white;
+            border: 1px solid #eae4dd;
+            border-radius: 10px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1a2423;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .harga-item .label {
+            color: #1a2423;
+        }
+
+        .harga-item .price {
+            font-weight: 700;
+            color: #b35f42;
+        }
+
+        /* Button Top - sekarang 2 tombol (WA, Maps) + Cover card terpisah */
+        .button-top {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-top {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 10px;
+            border-radius: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background: #1ebc5a;
+            transform: translateY(-2px);
+        }
+
+        .btn-maps {
+            background: #233533;
+            color: white;
+        }
+
+        .btn-maps:hover {
+            background: #1a2a28;
+            transform: translateY(-2px);
+        }
+
+        /* Cover Card Detail (Pengganti tombol PDF) - Ukuran asli gambar dipertahankan */
+        .cover-card {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eae4dd;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .cover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        .cover-link {
+            display: block;
+            text-decoration: none;
+        }
+        
+        /* Cover image dengan ukuran asli (object-fit contain agar tidak terpotong, background netral) */
+        .cover-image {
+            width: 100%;
+            display: block;
+            background: #f5f3ef;
+            object-fit: contain;
+            /* Tidak memaksakan aspect ratio, biarkan gambar sesuai ukuran aslinya */
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .cover-card:hover .cover-image {
+            transform: scale(1.01);
+        }
+        
+        .cover-caption {
+            padding: 14px 18px;
+            background: white;
+            border-top: 1px solid #f0ede8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .cover-caption span {
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e293b;
+        }
+        
+        .cover-caption i {
+            color: #b35f42;
+            font-size: 16px;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eae4dd;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #233533;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: #b35f42;
+            font-size: 20px;
+        }
+
+        /* Fasilitas Grid */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f6f3;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .facility-item i {
+            width: 24px;
+            font-size: 18px;
+            color: #b35f42;
+        }
+
+        .facility-item span {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1a2423;
+        }
+
+        /* Info Row */
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 36px;
+            text-align: center;
+        }
+
+        .info-icon i {
+            font-size: 18px;
+            color: #b35f42;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #6e7473;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a2423;
+        }
+
+        /* Location Link */
+        .location-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f6f3;
+            padding: 14px 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .location-link span {
+            font-size: 14px;
+            font-weight: 500;
+            color: #233533;
+        }
+
+        .location-link i {
+            color: #b35f42;
+        }
+
+        /* Custom Video Player Styles - Fullscreen support */
+        .custom-video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .custom-video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            background: #0a0a0a;
+        }
+
+        /* Fullscreen mode style */
+        .custom-video-wrapper:fullscreen {
+            width: 100vw;
+            height: 100vh;
+            max-width: none;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: black;
+        }
+
+        .custom-video-wrapper:fullscreen video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .custom-video-wrapper:fullscreen .video-control-bar {
+            padding: 16px 20px;
+        }
+
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .play-overlay.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .play-btn {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            animation: pulse 1.5s infinite;
+        }
+
+        .play-btn i {
+            font-size: 36px;
+            color: #b35f42;
+            margin-left: 4px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(179, 95, 66, 0.5);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 12px rgba(179, 95, 66, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(179, 95, 66, 0);
+            }
+        }
+
+        .play-btn:hover {
+            transform: scale(1.08);
+            background: white;
+        }
+
+        .video-control-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 3;
+        }
+
+        .custom-video-wrapper:hover .video-control-bar {
+            opacity: 1;
+        }
+
+        .ctrl-play-pause, .ctrl-fullscreen {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .ctrl-play-pause:hover, .ctrl-fullscreen:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-filled {
+            width: 0%;
+            height: 100%;
+            background: #b35f42;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .time-display {
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: monospace;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            padding: 24px 0 16px;
+            border-top: 1px solid #eae4dd;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 550px) {
+            .btn-top {
+                gap: 8px;
+            }
+            .btn-top {
+                flex-wrap: wrap;
+            }
+            .btn-top .btn-top {
+                min-width: calc(33% - 8px);
+                white-space: nowrap;
+                font-size: 11px;
+                padding: 10px 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px 16px 32px;
+            }
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .facility-grid {
+                gap: 8px;
+            }
+            .facility-item {
+                padding: 8px 10px;
+            }
+            .facility-item span {
+                font-size: 12px;
+            }
+            .button-top {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .btn-top {
+                font-size: 11px;
+                padding: 10px 6px;
+                min-width: 0;
+                flex: 1 0 auto;
+            }
+            .play-btn {
+                width: 65px;
+                height: 65px;
+            }
+            .play-btn i {
+                font-size: 28px;
+            }
+            .cover-caption span {
+                font-size: 13px;
+            }
+            .harga-item {
+                font-size: 12px;
+                padding: 7px 14px;
+            }
+        }
+
+        /* Untuk memastikan gambar cover tetap proporsional tanpa distorsi */
+        .cover-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #f8f6f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Logo & Title -->
+        <div class="logo-container">
+            <div class="logo">
+                <img src="https://kostanggrekambarawa.my.id/p/img/logoo.jpeg" alt="Kost Anggrek Logo">
+            </div>
+            <h1>Kost Anggrek</h1>
+            <div class="tagline">Kost Eksklusif & Nyaman di Ambarawa</div>
+            <div class="badge-putri">
+                <i class="fas fa-female"></i> Khusus Putri
+            </div>
+
+            <!-- HARGA - 1 Kolom tanpa icon -->
+            <div class="harga-container">
+                <div class="harga-item">
+                    <span class="label">Area 1 - Kamar Mandi Dalam</span>
+                    <span class="price">Rp700.000</span>
+                </div>
+                <div class="harga-item">
+                    <span class="label">Area 1 - Kamar Mandi Luar</span>
+                    <span class="price">Rp700.000</span>
+                </div>
+                <div class="harga-item">
+                    <span class="label">Area 2 - Kamar Mandi Dalam</span>
+                    <span class="price">Rp700.000</span>
+                </div>
+                <div class="harga-item">
+                    <span class="label">Area 2 - Kamar Mandi Luar</span>
+                    <span class="price">Rp675.000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Atas: WhatsApp dan Google Maps (tanpa tombol PDF) -->
+        <div class="button-top">
+            <a href="https://api.whatsapp.com/send?phone=6283838643003&text=Halo%20ka%2C%20mau%20tanya%20kos%20dong..." target="_blank" class="btn-top btn-wa">
+                <i class="fab fa-whatsapp"></i>
+                WhatsApp
+            </a>
+            <a href="https://maps.app.goo.gl/oKsrKkZA1RUiQvXv8" target="_blank" class="btn-top btn-maps">
+                <i class="fas fa-map-marker-alt"></i>
+                Google Maps
+            </a>
+        </div>
+
+        <!-- COVER DETAIL PDF: menggantikan tombol pdf, menggunakan gambar cover.jpeg dengan ukuran asli (tidak dipotong/dipaksakan) -->
+        <div class="cover-card">
+            <a href="https://kostanggrekambarawa.my.id/go/detail-kost" target="_blank" class="cover-link">
+                <img class="cover-image" src="https://cdn.jsdelivr.net/gh/isadewanda98/suara/sadera/cover.jpeg" alt="Detail Kost Anggrek - Brosur Lengkap" loading="lazy">
+                <div class="cover-caption">
+                    <span><i class="fas fa-file-pdf"></i> Lihat Brosur & Detail Lengkap Kost</span>
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+            </a>
+        </div>
+
+        <!-- Custom Video Kost dengan Fullscreen dan resolusi menyesuaikan -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-video"></i>
+                Video Suasana Kost
+            </div>
+            <div class="custom-video-wrapper" id="videoWrapper">
+                <video id="kostVideo" preload="metadata" playsinline>
+                    <source src="https://cdn.jsdelivr.net/gh/isadewanda98/suara/sadera/Profil%20Kos.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="play-overlay" id="playOverlay">
+                    <div class="play-btn" id="playBtn">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-control-bar" id="controlBar">
+                    <button class="ctrl-play-pause" id="ctrlPlayPause">
+                        <i class="fas fa-play" id="ctrlIcon"></i>
+                    </button>
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-filled" id="progressFilled"></div>
+                    </div>
+                    <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+                    <button class="ctrl-fullscreen" id="fullscreenBtn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            <div style="font-size: 12px; color: #6e7473; text-align: center; margin-top: 12px;">
+                <i class="fas fa-expand"></i> Klik tombol layar penuh untuk pengalaman maksimal
+            </div>
+        </div>
+
+        <!-- Fasilitas -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-home"></i>
+                Fasilitas Kost
+            </div>
+            <div class="facility-grid">
+                <div class="facility-item">
+                    <i class="fas fa-wifi"></i>
+                    <span>WiFi Cepat</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-fan"></i>
+                    <span>AC/Freezer</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-shower"></i>
+                    <span>Kamar Mandi Dalam/Luar</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-bed"></i>
+                    <span>Kasur Nyaman</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Area Jemur</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-motorcycle"></i>
+                    <span>Parkir Motor & Mobil</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-water"></i>
+                    <span>Air Sumur</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CCTV 24 Jam</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informasi Penting (dengan alamat lengkap) -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-info-circle"></i>
+                Informasi Penting
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Lokasi</div>
+                    <div class="info-value">Jl. Tegalrejo No. 2, Kelurahan Panjang Kidul, Kecamatan Ambarawa, Kabupaten Semarang, Jawa Tengah</div>
+                </div>
+            </div>
+            <a href="https://maps.app.goo.gl/oKsrKkZA1RUiQvXv8" target="_blank" class="location-link">
+                <span><i class="fas fa-external-link-alt"></i> Buka di Google Maps</span>
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </div>
+
+        <!-- Aturan Kost -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-gavel"></i>
+                Aturan Kost
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dilarang</div>
+                    <div class="info-value">Membawa tamu laki-laki ke dalam kamar</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-smoking-ban"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dilarang</div>
+                    <div class="info-value">Merokok di dalam kamar</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-dog"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dilarang</div>
+                    <div class="info-value">Membawa hewan peliharaan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lokasi Strategis -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-map"></i>
+                Lokasi Strategis
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dekat Rumah Sakit</div>
+                    <div class="info-value">RSUD Ambarawa</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dekat Pusat Kuliner</div>
+                    <div class="info-value">Pasar Ambarawa & Alun-alun</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-road"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Akses Transportasi</div>
+                    <div class="info-value">Dekat jalan raya & transportasi umum</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 - Semua hak dilindungi
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            const video = document.getElementById('kostVideo');
+            const wrapper = document.getElementById('videoWrapper');
+            const playOverlay = document.getElementById('playOverlay');
+            const ctrlPlayPause = document.getElementById('ctrlPlayPause');
+            const ctrlIcon = document.getElementById('ctrlIcon');
+            const progressBar = document.getElementById('progressBar');
+            const progressFilled = document.getElementById('progressFilled');
+            const timeDisplay = document.getElementById('timeDisplay');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+            // Format time mm:ss
+            function formatTime(seconds) {
+                if (isNaN(seconds)) return '0:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            function updateProgress() {
+                if (video.duration && !isNaN(video.duration)) {
+                    const percent = (video.currentTime / video.duration) * 100;
+                    progressFilled.style.width = percent + '%';
+                    timeDisplay.innerText = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+                } else {
+                    timeDisplay.innerText = `0:00 / 0:00`;
+                }
+            }
+
+            function updatePlayIcon() {
+                if (video.paused) {
+                    ctrlIcon.className = 'fas fa-play';
+                } else {
+                    ctrlIcon.className = 'fas fa-pause';
+                }
+            }
+
+            function playVideo() {
+                video.play().then(() => {
+                    if (playOverlay) playOverlay.classList.add('hide');
+                    updatePlayIcon();
+                }).catch(e => {
+                    console.log("Playback error: ", e);
+                });
+            }
+
+            function pauseVideo() {
+                video.pause();
+                updatePlayIcon();
+            }
+
+            function togglePlayPause() {
+                if (video.paused) {
+                    playVideo();
+                } else {
+                    pauseVideo();
+                }
+            }
+
+            function seek(e) {
+                const rect = progressBar.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const width = rect.width;
+                const percentage = clickX / width;
+                if (video.duration && !isNaN(video.duration)) {
+                    video.currentTime = percentage * video.duration;
+                    updateProgress();
+                }
+            }
+
+            // Fullscreen function
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    wrapper.requestFullscreen().catch(err => {
+                        console.warn(`Error attempting fullscreen: ${err.message}`);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+
+            // Update fullscreen icon when change
+            function updateFullscreenIcon() {
+                if (document.fullscreenElement) {
+                    fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+                } else {
+                    fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+                }
+            }
+
+            // Event listeners video
+            video.addEventListener('loadedmetadata', () => {
+                updateProgress();
+                timeDisplay.innerText = `${formatTime(0)} / ${formatTime(video.duration)}`;
+            });
+            video.addEventListener('timeupdate', updateProgress);
+            video.addEventListener('play', () => {
+                updatePlayIcon();
+                if (playOverlay) playOverlay.classList.add('hide');
+            });
+            video.addEventListener('pause', updatePlayIcon);
+            video.addEventListener('ended', () => {
+                updatePlayIcon();
+                if (playOverlay) playOverlay.classList.add('hide');
+                updateProgress();
+            });
+
+            // Play button overlay
+            const bigPlayBtn = document.getElementById('playBtn');
+            if (bigPlayBtn) {
+                bigPlayBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    playVideo();
+                });
+            }
+            if (playOverlay) {
+                playOverlay.addEventListener('click', (e) => {
+                    if (e.target === playOverlay || e.target.classList.contains('play-overlay')) {
+                        playVideo();
+                    }
+                });
+            }
+
+            ctrlPlayPause.addEventListener('click', togglePlayPause);
+            progressBar.addEventListener('click', seek);
+            fullscreenBtn.addEventListener('click', toggleFullscreen);
+            document.addEventListener('fullscreenchange', updateFullscreenIcon);
+
+            // Control bar visibility
+            let timeout;
+            function showControlBarTemporarily() {
+                const bar = document.getElementById('controlBar');
+                bar.style.opacity = '1';
+                if (timeout) clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    if (!video.paused) bar.style.opacity = '0';
+                }, 2500);
+            }
+
+            wrapper.addEventListener('mouseenter', () => {
+                if (!video.paused) {
+                    document.getElementById('controlBar').style.opacity = '1';
+                }
+            });
+            wrapper.addEventListener('mouseleave', () => {
+                if (!video.paused) {
+                    document.getElementById('controlBar').style.opacity = '0';
+                }
+            });
+            wrapper.addEventListener('touchstart', () => {
+                const bar = document.getElementById('controlBar');
+                bar.style.opacity = '1';
+                if (timeout) clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    if (!video.paused) bar.style.opacity = '0';
+                }, 3000);
+            });
+            video.addEventListener('play', () => {
+                const bar = document.getElementById('controlBar');
+                bar.style.opacity = '1';
+                if (timeout) clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    if (!video.paused) bar.style.opacity = '0';
+                }, 2500);
+            });
+
+            document.getElementById('controlBar').style.opacity = '0';
+
+            // Error handling
+            video.addEventListener('error', () => {
+                if (playOverlay) playOverlay.classList.remove('hide');
+            });
+        })();
+    </script>
+</body>
+</html>

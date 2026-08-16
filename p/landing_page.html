@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Kost Anggrek - Kost Eksklusif Putri Ambarawa</title>
+    <meta name="description" content="Kost eksklusif khusus putri di Ambarawa. Fasilitas lengkap, lokasi strategis dekat RSUD Ambarawa, dan nyaman untuk mahasiswa & karyawan.">
+    <meta name="robots" content="index, follow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8edf2 100%);
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+
+        /* Logo & Header */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            padding: 12px;
+            margin: 0 auto 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a2423;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #6e7473;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .alamat-header {
+            text-align: center;
+            font-size: 13px;
+            color: #4a5a56;
+            background: #f0f3f2;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-top: 12px;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        .alamat-header i {
+            color: #b35f42;
+            margin-right: 6px;
+        }
+
+        .alamat-wrapper {
+            text-align: center;
+        }
+
+        /* Badge Khusus Putri */
+        .badge-putri {
+            display: inline-block;
+            background: #e8f0ee;
+            color: #b35f42;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        /* Button Top */
+        .button-top {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-top {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-wa:hover {
+            background: #1ebc5a;
+            transform: translateY(-2px);
+        }
+
+        .btn-maps {
+            background: #233533;
+            color: white;
+        }
+
+        .btn-maps:hover {
+            background: #1a2a28;
+            transform: translateY(-2px);
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eae4dd;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #233533;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: #b35f42;
+            font-size: 20px;
+        }
+
+        /* Fasilitas Grid */
+        .facility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8f6f3;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+
+        .facility-item i {
+            width: 24px;
+            font-size: 18px;
+            color: #b35f42;
+        }
+
+        .facility-item span {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1a2423;
+        }
+
+        /* Info Row */
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-icon {
+            width: 36px;
+            text-align: center;
+        }
+
+        .info-icon i {
+            font-size: 18px;
+            color: #b35f42;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #6e7473;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a2423;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            padding: 24px 0 16px;
+            border-top: 1px solid #eae4dd;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px 16px 32px;
+            }
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .facility-grid {
+                gap: 8px;
+            }
+            .facility-item {
+                padding: 8px 10px;
+            }
+            .facility-item span {
+                font-size: 12px;
+            }
+            .btn-top {
+                flex-direction: column;
+            }
+            .alamat-header {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Logo & Title -->
+        <div class="logo-container">
+            <div class="logo">
+                <img src="https://kostanggrekambarawa.my.id/p/img/logoo.jpeg" alt="Kost Anggrek Logo">
+            </div>
+            <h1>Kost Anggrek</h1>
+            <div class="tagline">Kost Eksklusif & Nyaman di Ambarawa</div>
+            
+            <!-- Alamat di bawah foto profil -->
+            <div class="alamat-wrapper">
+                <div class="alamat-header">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Jl. Tegalrejo No. 7, Panjang Kidul, Ambarawa, Kab. Semarang
+                </div>
+            </div>
+
+            <div class="badge-putri">
+                <i class="fas fa-female"></i> Khusus Putri
+            </div>
+        </div>
+
+        <!-- Tombol WhatsApp & Maps (Paling Atas) -->
+        <div class="button-top">
+            <a href="https://api.whatsapp.com/send?phone=6283838643003&text=Halo%20ka%2C%20mau%20tanya%20kos%20dong..." target="_blank" class="btn-top btn-wa">
+                <i class="fab fa-whatsapp"></i>
+                WhatsApp
+            </a>
+            <a href="https://maps.app.goo.gl/oKsrKkZA1RUiQvXv8" target="_blank" class="btn-top btn-maps">
+                <i class="fas fa-map-marker-alt"></i>
+                Google Maps
+            </a>
+        </div>
+
+        <!-- Fasilitas Kost -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-home"></i>
+                Fasilitas Kost
+            </div>
+            <div class="facility-grid">
+                <div class="facility-item">
+                    <i class="fas fa-wifi"></i>
+                    <span>WiFi Cepat</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-fan"></i>
+                    <span>AC/Freezer</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-shower"></i>
+                    <span>Kamar Mandi Dalam/Luar</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-bed"></i>
+                    <span>Kasur Nyaman</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Area Jemur</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-motorcycle"></i>
+                    <span>Parkir Motor & Mobil</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-water"></i>
+                    <span>Air Sumur</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CCTV 24 Jam</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-id-card"></i>
+                    <span>Tiap orang punya akun</span>
+                </div>
+                <div class="facility-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Dapur & Ruang Tamu</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aturan Kost -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-gavel"></i>
+                Aturan Kost
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dilarang</div>
+                    <div class="info-value">Membawa tamu laki-laki ke dalam kamar</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-smoking-ban"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dilarang</div>
+                    <div class="info-value">Merokok di dalam kamar</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-dog"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dilarang</div>
+                    <div class="info-value">Membawa hewan peliharaan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lokasi Strategis -->
+        <div class="card">
+            <div class="card-title">
+                <i class="fas fa-map"></i>
+                Lokasi Strategis
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dekat Rumah Sakit</div>
+                    <div class="info-value">RSUD Ambarawa</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Dekat Pusat Kuliner</div>
+                    <div class="info-value">Pasar Ambarawa & Alun-alun</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">
+                    <i class="fas fa-road"></i>
+                </div>
+                <div class="info-text">
+                    <div class="info-label">Akses Transportasi</div>
+                    <div class="info-value">Dekat jalan raya & transportasi umum</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            © 2026 - Semua hak dilindungi
+        </div>
+
+    </div>
+</body>
+</html>

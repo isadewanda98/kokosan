@@ -1,0 +1,188 @@
+<?php
+// File: admin/login-admin.php
+session_start();
+require_once '../includes/config.php';
+
+// Cek apakah sudah login
+if (isset($_SESSION['admin']['login']) && $_SESSION['admin']['login'] === true) {
+    header('Location: index.php');
+    exit;
+}
+
+// Proses login
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+    
+    // Ganti dengan username & password admin
+    if ($username === 'admin' && $password === 'admin123') {
+        $_SESSION['admin'] = [
+            'login' => true,
+            'username' => $username,
+            'login_time' => time()
+        ];
+        header('Location: index.php');
+        exit;
+    } else {
+        $error = 'Username atau password salah';
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Kost Anggrek</title>
+    <style>
+        :root {
+            /* Palet Eksklusif Kost Anggrek */
+            --primary: #2b3d3b;    /* Hijau Gelap */
+            --accent: #9e5033;     /* Terracotta */
+            --bg: #f4f1ec;         /* Beige / Krem Hangat */
+            --surface: #ffffff;
+            --border: #e5ded6;
+            --text: #1d2a29;
+            --muted: #7a7e7c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: var(--surface);
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(43, 61, 59, 0.08);
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid var(--border);
+        }
+
+        /* Ornamen Bunga/Logo Placeholder (Opsional untuk pemanis) */
+        .logo-placeholder {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text);
+            background: #faf9f7;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(158, 80, 51, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: #1d2a29;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(43, 61, 59, 0.2);
+        }
+
+        .error {
+            background: #fdf3ef;
+            border: 1px solid #f0cebf;
+            color: #9e5033;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-placeholder">⚜️</div>
+        <h1>Portal Admin</h1>
+        <div class="subtitle">Manajemen Kost Anggrek</div>
+        
+        <?php if (isset($error)): ?>
+            <div class="error"><?= $error ?></div>
+        <?php endif; ?>
+        
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Masukkan username" required autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Masukkan sandi" required>
+            </div>
+            
+            <button type="submit">Masuk ke Sistem</button>
+        </form>
+    </div>
+
+</body>
+</html>
